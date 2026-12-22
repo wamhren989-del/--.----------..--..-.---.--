@@ -36,22 +36,29 @@
     }
 
     .center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      line-height: 1;
-      font-size: 12px;
-      letter-spacing: 1px;
-      white-space: pre;
-      user-select: none;
     }
 
-    .binary-text {
-      margin-top: 24px;
-      font-size: 11px;
-      line-height: 1.5;
-      letter-spacing: 0.5px;
-      color: #cccccc;
+    .center img {
+      max-width: 260px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin-bottom: 30px;
+      filter: invert(1) contrast(1.2);
+    }
+
+    .cipher {
+      font-size: 16px;
+      letter-spacing: 1px;
+      color: #ffffff;
+      max-width: 300px;
+      line-height: 1.6;
       word-break: break-word;
-      white-space: normal;
     }
 
     p {
@@ -63,8 +70,8 @@
         grid-template-columns: 1fr;
         padding: 25px;
       }
-      .center {
-        font-size: 9px;
+      .center img {
+        max-width: 180px;
       }
     }
   </style>
@@ -81,29 +88,9 @@
     </div>
 
     <div class="center">
-0000000111111111111000000
-0000011111111111111110000
-0001111111111111111111100
-0011111111111111111111110
-0111111111111111111111111
-1111111111111111111111111
-1111111111111111111111111
-1111000000111100000011111
-1110000000011000000001111
-1100000000000000000000111
-1100000000011000000000111
-1111000000111100000011111
-0111111000000000011111110
-0011111110000001111111100
-0001111111111111111111000
-0000111111111111111100000
-0000011101010101011100000
-0000011010101010111000000
-0000001111111111110000000
-
-      <div class="binary-text">
-        01010011 01001011 01000101 01001100 01000101 01010100 01001111 01001110<br>
-        01010011 01001011 01010101 01001100 01001100
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Skull_and_crossbones.svg?width=400" alt="">
+      <div class="cipher">
+        ЫЦТ ТКМЗДИЦ ЫИПТЖИЫИХЦЖТ УТХПИ ХРИФЦМ
       </div>
     </div>
 
