@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Message</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: #000000;
+      color: #ffffff;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
+      min-height: 100vh;
+      width: 100%;
+      padding: 40px;
+      gap: 30px;
+    }
+
+    .col {
+      line-height: 1.7;
+      font-size: 18px;
+      text-align: left;
+    }
+
+    .center {
+      text-align: center;
+      line-height: 1;
+      font-size: 12px;
+      letter-spacing: 1px;
+      white-space: pre;
+      user-select: none;
+    }
+
+    .binary-text {
+      margin-top: 24px;
+      font-size: 11px;
+      line-height: 1.5;
+      letter-spacing: 0.5px;
+      color: #cccccc;
+      word-break: break-word;
+      white-space: normal;
+    }
+
+    p {
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 25px;
+      }
+      .center {
+        font-size: 9px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+
+    <div class="col left">
+      <p>Hi.</p>
+      <p>It's been a long time since we last talked, so I decided to write something down.</p>
+      <p>Last night was unusually quiet. I stood by the window ... and watched as the streetlights flickered in the cold air, and everything outside seemed to be frozen in time.</p>
+      <p>I'm not sure why I'm telling you this. Maybe I just wanted to leave a little sign that I'm still here.</p>
+      <p>If you're reading this, then I think the message has reached you.</p>
+    </div>
+
+    <div class="center">
+0000000111111111111000000
+0000011111111111111110000
+0001111111111111111111100
+0011111111111111111111110
+0111111111111111111111111
+1111111111111111111111111
+1111111111111111111111111
+1111000000111100000011111
+1110000000011000000001111
+1100000000000000000000111
+1100000000011000000000111
+1111000000111100000011111
+0111111000000000011111110
+0011111110000001111111100
+0001111111111111111111000
+0000111111111111111100000
+0000011101010101011100000
+0000011010101010111000000
+0000001111111111110000000
+
+      <div class="binary-text">
+        01010011 01001011 01000101 01001100 01000101 01010100 01001111 01001110<br>
+        01010011 01001011 01010101 01001100 01001100
+      </div>
+    </div>
+
+    <div class="col right">
+      <p>There is not much left to tell.</p>
+      <p>When the door closed behind me, the silence felt heavy . Nobody followed me down the hall, and the stairs creaked under my steps.</p>
+      <p>I kept thinking about the things we never finished saying. Now they just stay here, written in plain sight, waiting for someone to notice.</p>
+      <p>Take care of yourself.</p>
+    </div>
+
+  </div>
+</body>
+</html>
