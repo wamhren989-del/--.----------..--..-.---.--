@@ -38,7 +38,7 @@
       top: 110px;
       left: 50px;
       bottom: 30px;
-      max-width: 520px;
+      max-width: 480px;
       font-size: 15px;
       line-height: 1.6;
       text-align: left;
@@ -53,47 +53,64 @@
     .top-right {
       position: absolute;
       top: 40px;
-      right: 50px;
-      width: 240px;
-      text-align: right;
+      right: 40px;
+      width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       z-index: 2;
     }
 
-    .top-right input {
-      width: 100%;
+    .boxes {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .boxes input {
+      width: 72px;
+      height: 86px;
       background: #ffffff;
       color: #000000;
-      border: 1px solid #000000;
-      padding: 8px 10px;
+      border: 2px solid #000000;
       font-family: "Courier New", Courier, monospace;
-      font-size: 15px;
-      outline: none;
+      font-size: 40px;
+      font-weight: bold;
       text-align: center;
-      letter-spacing: 2px;
+      text-transform: uppercase;
+      outline: none;
+      caret-color: #000000;
     }
 
-    .top-right img {
+    .boxes input:focus {
+      border-width: 4px;
+    }
+
+    #secretImage {
       display: none;
       width: 100%;
-      height: auto;
-      margin-top: 20px;
-      border: 1px solid #000000;
+      max-height: 68vh;
+      object-fit: contain;
+      margin-top: 28px;
     }
 
-    .top-right img.show {
+    #secretImage.show {
       display: block;
     }
 
-    @media (max-width: 800px) {
+    @media (max-width: 1000px) {
       .top-right {
-        top: 90px;
+        width: 320px;
         right: 20px;
-        width: 180px;
+      }
+      .boxes input {
+        width: 52px;
+        height: 64px;
+        font-size: 28px;
       }
       .quotes {
         left: 20px;
-        top: 90px;
-        max-width: 55%;
+        max-width: 45%;
       }
     }
   </style>
@@ -118,24 +135,52 @@
   </div>
 
   <div class="top-right">
-    <input type="text" id="secretInput" autocomplete="off">
+    <div class="boxes">
+      <input type="text" maxlength="1" autocomplete="off">
+      <input type="text" maxlength="1" autocomplete="off">
+      <input type="text" maxlength="1" autocomplete="off">
+      <input type="text" maxlength="1" autocomplete="off">
+      <input type="text" maxlength="1" autocomplete="off">
+    </div>
+
     <img
       id="secretImage"
-      src="https://commons.wikimedia.org/wiki/Special:FilePath/Skull_and_crossbones.svg?width=400"
+      src="https://commons.wikimedia.org/wiki/Special:FilePath/Skull_and_crossbones.svg?width=600"
       alt=""
     >
   </div>
 
   <script>
-    const input = document.getElementById('secretInput');
+    const inputs = Array.from(document.querySelectorAll('.boxes input'));
     const image = document.getElementById('secretImage');
 
-    input.addEventListener('input', function () {
-      if (this.value.trim().toLowerCase() === 'death') {
+    function checkWord() {
+      const word = inputs.map(i => i.value).join('').toLowerCase();
+      if (word === 'death') {
         image.classList.add('show');
       } else {
         image.classList.remove('show');
       }
+    }
+
+    inputs.forEach((input, index) => {
+      input.addEventListener('input', () => {
+        input.value = input.value.replace(/[^a-zA-Zа-яА-Я]/g, '').slice(0, 1);
+        if (input.value && index < inputs.length - 1) {
+          inputs[index + 1].focus();
+        }
+        checkWord();
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !input.value && index > 0) {
+          inputs[index - 1].focus();
+        }
+      });
+
+      input.addEventListener('focus', () => {
+        input.select();
+      });
     });
   </script>
 </body>
