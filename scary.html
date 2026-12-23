@@ -49,6 +49,53 @@
     .quotes p {
       margin-bottom: 18px;
     }
+
+    .top-right {
+      position: absolute;
+      top: 40px;
+      right: 50px;
+      width: 240px;
+      text-align: right;
+      z-index: 2;
+    }
+
+    .top-right input {
+      width: 100%;
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #000000;
+      padding: 8px 10px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 15px;
+      outline: none;
+      text-align: center;
+      letter-spacing: 2px;
+    }
+
+    .top-right img {
+      display: none;
+      width: 100%;
+      height: auto;
+      margin-top: 20px;
+      border: 1px solid #000000;
+    }
+
+    .top-right img.show {
+      display: block;
+    }
+
+    @media (max-width: 800px) {
+      .top-right {
+        top: 90px;
+        right: 20px;
+        width: 180px;
+      }
+      .quotes {
+        left: 20px;
+        top: 90px;
+        max-width: 55%;
+      }
+    }
   </style>
 </head>
 <body>
@@ -69,5 +116,27 @@
     <p>“Happiness resides not in possessions, and not in gold, happiness dwells in the soul.”</p>
     <p>“He has the most who is most content with the least.”</p>
   </div>
+
+  <div class="top-right">
+    <input type="text" id="secretInput" autocomplete="off">
+    <img
+      id="secretImage"
+      src="https://commons.wikimedia.org/wiki/Special:FilePath/Skull_and_crossbones.svg?width=400"
+      alt=""
+    >
+  </div>
+
+  <script>
+    const input = document.getElementById('secretInput');
+    const image = document.getElementById('secretImage');
+
+    input.addEventListener('input', function () {
+      if (this.value.trim().toLowerCase() === 'death') {
+        image.classList.add('show');
+      } else {
+        image.classList.remove('show');
+      }
+    });
+  </script>
 </body>
 </html>
